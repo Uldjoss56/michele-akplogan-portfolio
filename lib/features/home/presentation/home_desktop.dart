@@ -84,12 +84,7 @@ class _HomeDesktopState extends State<HomeDesktop> {
                       child: CustomElevatedButton(
                         label: "Télécharger CV",
                         onPressed: () {
-                          html.window.open(
-                            "https://drive.google.com/file/d/"
-                                "1gSsnNc3B8L4vu5tFbWnfnjKSRhf3FUQL/"
-                                "view?usp=drive_link",
-                            "pdf",
-                          );
+                          html.window.open(googleDriveResumeURL, "pdf");
                         },
                       ),
                     ),

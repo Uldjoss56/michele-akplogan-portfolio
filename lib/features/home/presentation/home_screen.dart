@@ -4,6 +4,7 @@ import 'package:portfolio_michele_akplogan/core/animations/entrance_fader.dart';
 import 'package:portfolio_michele_akplogan/core/animations/zoom_animation.dart';
 import 'package:portfolio_michele_akplogan/core/constants/colors.dart';
 import 'package:portfolio_michele_akplogan/core/res/responsive.dart';
+import 'package:portfolio_michele_akplogan/core/utils/constant.dart';
 import 'package:portfolio_michele_akplogan/core/widgets/custom_rich_text.dart';
 import 'package:portfolio_michele_akplogan/core/widgets/eleveted_button.dart';
 import 'package:portfolio_michele_akplogan/features/main/data/data.dart';

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:portfolio_michele_akplogan/core/constants/colors.dart';
 import 'package:portfolio_michele_akplogan/core/provider/connexion_provider.dart';
+import 'package:sizer/sizer.dart';
 import 'main_screen.dart';
 
 class NetworkChecking extends ConsumerWidget {
@@ -15,11 +17,11 @@ class NetworkChecking extends ConsumerWidget {
       if (next is ConnectivitySuccess) {
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(const SnackBar(content: Text('Internet Connected')));
+        ).showSnackBar(const SnackBar(content: Text("Connecté")));
       } else if (next is ConnectivityFailure) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('Internet Lost')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Connexion internet perdu')),
+        );
       }
     });
 
@@ -27,7 +29,7 @@ class NetworkChecking extends ConsumerWidget {
     if (state is ConnectivitySuccess) {
       return const MainScreen();
     } else if (state is ConnectivityFailure) {
-      return const MainScreen(); // NoConnectionError()
+      return const MainScreen();
     } else {
       return const MainScreen();
     }
@@ -39,16 +41,31 @@ class NoConnectionError extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            // LoadingAnimationWidget.staggeredDotsWave(
-            //     color: primaryColor, size: 50.0),
-            // SizedBox(height: 3.h),
-            Text("Connection failed!"),
-          ],
+    return Scaffold(
+      body: Container(
+        width: 100.w,
+        height: 100.h,
+        padding: EdgeInsets.all(40),
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            colors: [myTurquois22, myPrimary11],
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+          ),
+        ),
+        child: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              // LoadingAnimationWidget.staggeredDotsWave(
+              //     color: primaryColor, size: 50.0),
+              // SizedBox(height: 3.h),
+              Text(
+                "La connexion à internet à échouer.",
+                textAlign: TextAlign.center,
+              ),
+            ],
+          ),
         ),
       ),
     );
