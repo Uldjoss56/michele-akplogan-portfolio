@@ -6,10 +6,10 @@ Professional portfolio website built with **Flutter Web** to showcase the career
 
 This portfolio highlights:
 
-- Strategic & operational management expertise  
-- IT management and digital transformation experience  
-- Project leadership and performance optimization services  
-- Professional background and key competencies  
+- Strategic & operational management expertise
+- IT management and digital transformation experience
+- Project leadership and performance optimization services
+- Professional background and key competencies
 
 The project focuses on delivering a modern, responsive, and professional user experience.
 
@@ -29,14 +29,23 @@ The project focuses on delivering a modern, responsive, and professional user ex
 
 The project follows a clean and modular architecture:
 
+```bash
 lib/
 │
-├── core/ # Constants, providers, utilities, widgets
-├── features/ # Feature-based structure
-├── main.dart
+├── core/
+│   ├── animations/
+│   ├── constants/
+│   ├── providers/
+│   ├── res/
+│   ├── theme/
+│   ├── utilities/
+│   └── widgets/
 │
-└── ...
-
+├── features/
+│   └── ...
+│
+└── main.dart
+```
 
 ---
 
